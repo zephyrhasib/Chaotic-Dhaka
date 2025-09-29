@@ -1,0 +1,25 @@
+.idea/
+cmake-build-*/
+
+# macOS system files
+.DS_Store
+
+# Build files
+*.o
+*.obj
+*.out
+*.exe
+*.a
+*.so
+*.dll
+*.dylib
+
+# Logs
+*.log
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+Makefile
+cmake_install.cmake
+compile_commands.json
