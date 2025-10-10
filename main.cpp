@@ -6,7 +6,6 @@
 #include "scenes/overcrowding.h"
 #include "scenes/outro.h"
 
-// Scene IDs
 enum Scene {
     SCENE_INTRO = 0,
     SCENE_TRAFFIC,
@@ -74,15 +73,31 @@ void specialKeys(int key, int x, int y) {
         currentScene = (currentScene - 1 + SCENE_COUNT) % SCENE_COUNT;
     }
 
-    // --- Audio handling for Traffic scene ---
-    if (prevScene == SCENE_TRAFFIC && currentScene != SCENE_TRAFFIC) {
-        stopTrafficAudio();  // leaving traffic
-    }
-    if (currentScene == SCENE_TRAFFIC && prevScene != SCENE_TRAFFIC) {
-        startTrafficAudio(); // entering traffic
-    }
+    // Audio handling for Traffic scene
+    if (prevScene == SCENE_TRAFFIC && currentScene != SCENE_TRAFFIC) stopTrafficAudio();
+    if (currentScene == SCENE_TRAFFIC && prevScene != SCENE_TRAFFIC) startTrafficAudio();
+
+    // Start/stop Pollution animation
+    if(prevScene != SCENE_POLLUTION && currentScene == SCENE_POLLUTION) startPollutionAnimation();
+    if(prevScene == SCENE_POLLUTION && currentScene != SCENE_POLLUTION) stopPollutionAnimation();
+
+    // Start/stop Greenspace animation
+    if(prevScene != SCENE_GREENSPACE && currentScene == SCENE_GREENSPACE) startGreenspaceAnimation();
+    if(prevScene == SCENE_GREENSPACE && currentScene != SCENE_GREENSPACE) stopGreenspaceAnimation();
+
+    // Start/stop Overcrowding animation
+    if(prevScene != SCENE_OVERCROWDING && currentScene == SCENE_OVERCROWDING) startOvercrowdingAnimation();
+    if(prevScene == SCENE_OVERCROWDING && currentScene != SCENE_OVERCROWDING) stopOvercrowdingAnimation();
 
     glutPostRedisplay(); // redraw after scene change
+}
+
+
+void keyboardDispatcher(unsigned char key, int x, int y) {
+    if(currentScene == SCENE_OVERCROWDING) {
+        overcrowdingHandleKeyboard(key, x, y);
+    }
+    glutPostRedisplay();
 }
 
 int main(int argc, char** argv) {
@@ -103,18 +118,13 @@ int main(int argc, char** argv) {
     initOvercrowding();
     initOutro();
 
-    // GLUT callbacks
+    if(currentScene == SCENE_OVERCROWDING) startOvercrowdingAnimation();
+
     glutDisplayFunc(displayDispatcher);
     glutReshapeFunc(reshapeDispatcher);
-    glutSpecialFunc(specialKeys); // Arrow keys navigation
+    glutSpecialFunc(specialKeys);
+    glutKeyboardFunc(keyboardDispatcher);
 
     glutMainLoop();
     return 0;
 }
-
-
-
-
-
-
-
