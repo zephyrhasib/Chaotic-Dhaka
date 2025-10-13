@@ -12,9 +12,7 @@
 #define M_PI 3.14159265358979323846
 #endif
 
-// ----------------------
-// All scene-local symbols
-// ----------------------
+
 static bool animationActive = false;
 static bool earthquakeActive = false;
 static bool earthquakeToggle = false;
@@ -26,9 +24,7 @@ static float birdTimer = 0.0f;
 static float starTimer = 0.0f;
 static float quakePhase = 0.0f;
 
-// ----------------------
-// Structs (exactly from original)
-// ----------------------
+
 struct Building {
     float x, width, height;
     float r, g, b;
@@ -106,9 +102,7 @@ static std::vector<Cloud> clouds;
 static std::vector<Bird> birds;
 static std::vector<Star> stars;
 
-// ----------------------
-// Helper functions (from original)
-// ----------------------
+
 static void rectFill(float x1, float y1, float x2, float y2) {
     glBegin(GL_QUADS);
     glVertex2f(x1, y1);
@@ -128,9 +122,7 @@ static void drawCircle(float x, float y, float radius, int segments = 16) {
     glEnd();
 }
 
-// ----------------------
-// Particles (from original)
-// ----------------------
+
 static void addSmoke(float x, float y) {
     Particle p;
     p.x = x + (rand() % 20 - 10);
@@ -219,9 +211,7 @@ static void updateParticles() {
     }
 }
 
-// ----------------------
-// Celestial bodies (from original)
-// ----------------------
+
 static void drawSun() {
     float sunX = 650.0f;
     float sunY = 450.0f;
@@ -336,9 +326,7 @@ static void drawStar(const Star& star) {
     }
 }
 
-// ----------------------
-// Cable system (from original)
-// ----------------------
+
 static void drawCablePole(float x, float height) {
     glColor3f(0.25f, 0.25f, 0.25f);
     glLineWidth(4.0f);
@@ -436,9 +424,7 @@ static void drawCableLine(const CableLine& cable) {
     drawCircle(cable.endX, cable.endY, 2.0f, 8);
 }
 
-// ----------------------
-// Building drawing (from original)
-// ----------------------
+
 static void drawBuilding(const Building& b) {
     static std::mt19937 rng(std::random_device{}());
     auto randInt = [&](int min, int max) {
@@ -454,7 +440,7 @@ static void drawBuilding(const Building& b) {
         blinkEffect = (sin(blinkTimer * 5.0f) > 0.0f) ? 1.0f : 0.85f;
     }
 
-    // Building base
+
     glBegin(GL_QUADS);
     if (b.isDamaged) {
         glColor3f(b.r * 0.6f * blinkEffect, b.g * 0.5f * blinkEffect, b.b * 0.5f * blinkEffect);
@@ -692,7 +678,7 @@ static void updateStars() {
 }
 
 // ----------------------
-// Timer function (FIXED - remove static)
+// Timer function 
 // ----------------------
 void oc_timer(int) {
     if (!animationActive) return;
@@ -733,7 +719,7 @@ void oc_timer(int) {
 }
 
 // ----------------------
-// Initialization (from original)
+// Initialization 
 // ----------------------
 static void initClouds() {
     for (int i = 0; i < 8; i++) {
@@ -879,9 +865,7 @@ static void initBuildings() {
     initStars();
 }
 
-// ----------------------
-// Public API functions
-// ----------------------
+
 void initOvercrowding() {
     srand((unsigned)time(NULL));
     animationActive = false;
@@ -934,20 +918,20 @@ void displayOvercrowding() {
     }
 
     // Smog layer
-    // Smog layer - FIXED COORDINATES
+    
     if (dayNightToggle) {
         glColor4f(0.5f, 0.7f, 0.9f, 0.3f);
     } else {
         glColor4f(0.1f, 0.1f, 0.1f, 0.3f);
     }
-    rectFill(0, 100, 800, 280);  // Fixed: 100 to 280 (not window relative)
+    rectFill(0, 100, 800, 280);  // Fixed: 100 to 280 
 
     // Draw cable lines
     for (const auto& cable : cableLines) {
         drawCableLine(cable);
     }
 
-    // Draw buildings first (so road appears in front)
+    // Draw buildings first
     for (const auto& building : buildings) {
         drawBuilding(building);
     }
@@ -962,7 +946,7 @@ void displayOvercrowding() {
         drawConstructionSite(site);
     }
 
-    // Now draw the street ground (road surface) in front
+    // Now draw the street ground  in front
     float groundDarkness = dayNightToggle ? 0.15f : 0.08f;
     glColor3f(groundDarkness, groundDarkness, groundDarkness);
     rectFill(0, 0, 800, 40);
@@ -1062,6 +1046,6 @@ void reshapeOvercrowding(int w, int h) {
     glViewport(0, 0, w, h);
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
-    gluOrtho2D(0.0, 800.0, 0.0, 600.0);  // Fixed 800x600 coordinates
+    gluOrtho2D(0.0, 800.0, 0.0, 600.0); 
     glMatrixMode(GL_MODELVIEW);
 }
